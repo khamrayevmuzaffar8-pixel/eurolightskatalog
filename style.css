@@ -1,0 +1,85 @@
+:root{
+  --orange: #ff9a3c;
+  --white:  #ffffff;
+  --gap: 16px;
+  --card-radius: 8px;
+  --shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, Arial;
+  background: linear-gradient(180deg, var(--orange) 0%, var(--orange) 35%, var(--white) 35%, var(--white) 100%);
+  color: #111;
+  min-height: 100vh;
+}
+
+.container{
+  width: min(95%, 1800px);
+  margin: 40px auto;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+/* Har bir rasm va info bloki */
+.info {
+  background: var(--white);
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  width: 450px;  /* rasm bloki o‘lchami */
+  height: auto;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Rasm o‘lchami — siz so‘raganidek */
+.info img {
+  width: 450px;
+  height: 350px;
+  object-fit: cover; /* rasmni kesadi, lekin proportsiyani saqlaydi */
+  display: block;
+}
+
+/* Rasm tagidagi matnlar */
+.img-info {
+  padding: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+.img-info .title {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.img-info .meta {
+  font-size: 13px;
+  color: #555;
+}
+
+/* Ekran kichrayganda rasm sonini kamaytirish */
+@media (max-width: 1900px){
+  .info { width: 420px; }
+  .info img { width: 420px; height: 320px; }
+}
+@media (max-width: 1400px){
+  .info { width: 360px; }
+  .info img { width: 360px; height: 280px; }
+}
+@media (max-width: 900px){
+  .info { width: 300px; }
+  .info img { width: 300px; height: 220px; }
+}
+@media (max-width: 600px){
+  .info { width: 100%; }
+  .info img { width: 100%; height: auto; }
+}
